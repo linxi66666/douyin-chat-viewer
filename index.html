@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>群聊查询</title>
+<style>
+:root{
+  --bg:#f5f6f8; --card:#fff; --ink:#1b1f24; --sub:#6a7280; --line:#e4e7ec;
+  --accent:#2f6fed; --accent-soft:#e8efff; --warn:#c2410c; --ok:#0f7b46;
+  --chip:#eef1f6; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);
+  font:14px/1.55 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:18px 18px 64px}
+header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 4px;font-weight:650;letter-spacing:.2px}
+.meta{color:var(--sub);font-size:12.5px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--sub);box-shadow:var(--shadow)}
+.chip b{color:var(--ink);font-weight:650;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+#loader{padding:26px 20px;margin-bottom:14px}
+.dropzone{border:2px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;transition:.15s}
+.dropzone.over{border-color:var(--accent);background:var(--accent-soft)}
+.dropzone .big{font-size:15.5px;font-weight:600;margin-bottom:6px}
+.dropzone .sub2{color:var(--sub);font-size:13px}
+.ds{margin-top:14px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.toolbar{padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:30}
+input[type=search],select{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 11px;outline:none;min-width:0}
+input[type=search]{flex:1 1 240px}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{opacity:.92;color:#fff}
+.tabs{display:flex;gap:6px;margin-left:auto}
+.tab{border:1px solid var(--line);background:#fff;color:var(--sub);border-radius:10px;padding:8px 13px;cursor:pointer;font:inherit;font-size:13px}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab .n{opacity:.75;margin-left:5px;font-variant-numeric:tabular-nums}
+.body{padding:6px 0 0}
+.row{display:flex;gap:10px;align-items:center;padding:9px 14px;border-top:1px solid var(--line);cursor:pointer}
+.row:hover{background:#fafbfc}
+.row:first-child{border-top:0}
+.ava{width:30px;height:30px;border-radius:50%;flex:none;object-fit:cover;background:var(--chip);color:var(--sub);font-size:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(38vw,300px)}
+.badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--accent-soft);color:var(--accent);margin-left:6px;vertical-align:1px}
+.badge.warn{background:#fff1e8;color:var(--warn)}
+.badge.ok{background:#e7f6ee;color:var(--ok)}
+.num{font-variant-numeric:tabular-nums;text-align:right;color:var(--sub);font-size:12.5px;white-space:nowrap}
+.grow{flex:1;min-width:0}
+.bar{height:5px;border-radius:3px;background:var(--chip);overflow:hidden;margin-top:5px}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#6f9bff,#2f6fed)}
+.sub{color:var(--sub);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.empty{padding:36px 16px;text-align:center;color:var(--sub)}
+.hl{background:#fff08a;border-radius:3px;padding:0 1px}
+.msg{padding:10px 14px;border-top:1px solid var(--line);display:flex;gap:10px}
+.msg:first-child{border-top:0}
+.msg .who{color:var(--sub);font-size:12px;margin-bottom:2px}
+.msg .txt{white-space:pre-wrap;word-break:break-word}
+.msg .quote{margin-top:6px;padding:6px 9px;border-left:3px solid var(--line);background:#fafbfc;color:var(--sub);font-size:12.5px;border-radius:0 8px 8px 0;white-space:pre-wrap;word-break:break-word;max-height:120px;overflow:auto}
+.kmedia{color:var(--sub);font-style:italic}
+.more{display:block;width:100%;padding:13px;background:#fff;border:0;border-top:1px solid var(--line);color:var(--accent);font:inherit;cursor:pointer}
+.more:hover{background:#f7f9ff}
+.foot{margin-top:16px;color:var(--sub);font-size:12px;text-align:center}
+.detail-head{display:flex;gap:12px;align-items:center;padding:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.detail-head h2{font-size:16px;margin:0;font-weight:650}
+.spacer{flex:1}
+.kindpill{display:inline-block;font-size:11px;color:var(--sub);background:var(--chip);border-radius:6px;padding:1px 6px;margin-right:5px}
+.hint{padding:10px 14px;color:var(--sub);font-size:12.5px;border-top:1px solid var(--line);background:#fcfcfd}
+.silent-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;padding:14px}
+.silent-item{border:1px solid var(--line);border-radius:10px;padding:9px 11px;display:flex;gap:8px;align-items:center;background:#fff}
+.silent-item .nm{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:640px){.row{flex-wrap:wrap}.num{width:100%;text-align:left}.tabs{width:100%;margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <h1 id="title">群聊查询</h1>
+      <div class="meta" id="subtitle">选一个数据文件开始</div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </header>
+
+  <div class="card" id="loader">
+    <div class="dropzone" id="dropzone">
+      <div class="big">把导出的 JSON 拖进来</div>
+      <div class="sub2">或者 <button class="btn primary" id="pick" type="button">选择文件</button>
+        · 也支持 roster.json（可选，补"没说过话"名单）</div>
+      <input type="file" id="file" accept=".json,application/json" multiple hidden>
+    </div>
+    <div class="ds" id="dsWrap" hidden><span>站内数据集：</span><select id="ds"></select>
+      <button class="btn" id="openDs" type="button">打开</button></div>
+    <div class="meta" id="loadMsg" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card toolbar" id="bar" hidden>
+    <input type="search" id="q" placeholder="搜正文 / 人名 / 引用内容…">
+    <select id="kind" title="消息类型"></select>
+    <select id="from" title="起始日期"></select>
+    <select id="to" title="结束日期"></select>
+    <button class="btn" id="reset" type="button">重置</button>
+    <button class="btn" id="switch" type="button">换数据</button>
+    <div class="tabs" role="tablist">
+      <button class="tab" id="tabMembers" role="tab">发言人<span class="n" id="nMembers"></span></button>
+      <button class="tab" id="tabSilent" role="tab">没说过话<span class="n" id="nSilent"></span></button>
+      <button class="tab" id="tabStream" role="tab">消息流<span class="n" id="nStream"></span></button>
+    </div>
+  </div>
+
+  <div class="card body" id="view" hidden></div>
+  <div class="foot">单文件离线页 · 数据只在你的浏览器里解析，不会上传 · 换 JSON 不用重新生成页面</div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var KINDS_DEF = ['text', 'voice', 'image', 'emoji', 'video', 'sharevideo', 'share', 'system', 'other', 'unknown'];
+  var KIND_CN = { text: '文字', voice: '语音', image: '图片', emoji: '表情', video: '视频',
+    sharevideo: '分享视频', share: '分享', system: '系统', other: '其他', unknown: '未知' };
+
+  var D = null, P = [], M = [], KINDS = KINDS_DEF;
+  var state = { tab: 'members', q: '', kind: '', from: '', to: '', pid: -1, shown: 0, sort: 'count' };
+  var hlRe = null, cache = [], CHUNK = 250;
+  var lastRaw = null, lastRoster = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  var view = $('view');
+
+  /* ================= 工具 ================= */
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(ts, withDate) {
+    if (!ts) return '';
+    var d = new Date(ts * 1000 + 8 * 3600 * 1000);
+    var hm = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+    if (withDate === false) return hm;
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + hm;
+  }
+  function day(ts) {
+    var d = new Date(ts * 1000 + 8 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ones(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function hl(s) {
+    var t = esc(s);
+    if (!hlRe) return t;
+    return t.replace(hlRe, function (m) { return '<mark class="hl">' + m + '</mark>'; });
+  }
+  function kindCN(i) { return KIND_CN[KINDS[i]] || KINDS[i]; }
+  function tsOf(s) {
+    if (/^\d+$/.test(String(s))) return +s;
+    return Math.round(Date.parse(String(s).replace(' ', 'T') + '+08:00') / 1000);
+  }
+
+  /* ================= 原始导出 JSON -> 内部结构 ================= */
+  function pack(raw, roster) {
+    if (!raw || !Array.isArray(raw.messages)) throw new Error('不是导出器生成的 JSON（缺少 messages 数组）');
+    roster = roster || {};
+    var alias = roster.aliases || {};
+    var rename = roster.rename_senders || {};
+    function canon(n) { return alias[n] || n; }
+
+    var admins = {}, rosterNames = [], i;
+    function addR(n) { var c = canon(n); if (c && rosterNames.indexOf(c) < 0) { rosterNames.push(c); if (admins[c]) return; } }
+    (roster.admins || []).forEach(function (n) { admins[canon(n)] = 1; addR(n); });
+    (roster.members || []).forEach(addR);
+
+    var people = [], byUid = {};
+    function ensure(uid, name, avatar) {
+      var key = uid || ('name:' + name);
+      var pid = byUid[key];
+      if (pid === undefined) {
+        pid = people.length; byUid[key] = pid;
+        people.push({ n: name, u: uid || '', a: '', ad: 0, ir: 0, al: [], c: 0, ch: 0, f: 0, l: 0, k: {} });
+      }
+      var p = people[pid];
+      if (name && p.al.indexOf(name) < 0) p.al.push(name);
+      if (avatar && !p.a) p.a = avatar;
+      return pid;
+    }
+
+    var rows = [], msgs = raw.messages;
+    for (i = 0; i < msgs.length; i++) {
+      var m = msgs[i];
+      var uid = m.sender_uid || '';
+      var nm = (m.sender_name || '').trim() || (uid ? '用户' + String(uid).slice(-6) : '未知');
+      var pid2 = ensure(uid, nm, m.avatarUrl || '');
+      var pp = people[pid2];
+      pp.c++; 
+      var txt = m.text || '';
+      pp.ch += txt.length;
+      var t = tsOf(m.time);
+      if (!pp.f || t < pp.f) pp.f = t;
+      if (t > pp.l) pp.l = t;
+      var kd = m.kind || 'other';
+      pp.k[kd] = (pp.k[kd] || 0) + 1;
+      var row = [t, pid2, Math.max(0, KINDS_DEF.indexOf(kd)), txt];
+      if (m.ref) { row.push(m.ref.nickname || ''); row.push(String(m.ref.content || '').slice(0, 300)); }
+      rows.push(row);
+    }
+
+    var nameToPid = {};
+    people.forEach(function (p, pid) {
+      p.n = p.al.length ? p.al[p.al.length - 1] : p.n;
+      p.n = rename[p.n] || p.n;
+      var seen = {};
+      p.al.concat([p.n]).forEach(function (x) { seen[x] = 1; });
+      Object.keys(seen).forEach(function (x) {
+        var c = canon(x);
+        (nameToPid[c] = nameToPid[c] || []).push(pid);
+      });
+    });
+
+    rosterNames.forEach(function (rn) {
+      var pids = nameToPid[rn] || [];
+      for (var k = 0; k < pids.length; k++) {
+        people[pids[k]].ir = 1;
+        if (admins[rn]) people[pids[k]].ad = 1;
+      }
+    });
+
+    var silent = [], sNames = {};
+    rosterNames.forEach(function (rn) {
+      if (nameToPid[rn]) return;
+      silent.push({ n: rn, ad: admins[rn] ? 1 : 0, note: admins[rn] ? '管理员 · 名单里的号' : '名单成员' });
+      sNames[rn] = 1;
+    });
+
+    var sysUsers = {};
+    for (i = 0; i < msgs.length; i++) {
+      var c = msgs[i].content || {};
+      ['active_users', 'passive_users', 'mention_users'].forEach(function (key) {
+        var arr = c[key] || [];
+        for (var j = 0; j < arr.length; j++) {
+          var u = arr[j];
+          if (!u || typeof u !== 'object') continue;
+          var uid = u.uid || u.user_id, nn = (u.nickname || '').trim();
+          if (uid && nn) sysUsers[String(uid)] = nn;
+        }
+      });
+    }
+    Object.keys(sysUsers).forEach(function (uid) {
+      var nm = sysUsers[uid], cn = canon(nm);
+      if (sNames[cn] || nameToPid[cn] || byUid[uid] !== undefined) return;
+      silent.push({ n: nm, ad: admins[cn] ? 1 : 0, note: '系统消息里出现过，未发言' });
+      sNames[cn] = 1;
+    });
+    silent.sort(function (a, b) { return (a.ad === b.ad) ? String(a.n).localeCompare(String(b.n), 'zh') : (b.ad - a.ad); });
+
+    var daySet = {}, days = [];
+    rows.forEach(function (r) { var d = day(r[0]); if (!daySet[d]) { daySet[d] = 1; days.push(d); } });
+    days.sort();
+
+    var tmin = Infinity, tmax = -Infinity;
+    rows.forEach(function (r) { if (r[0] < tmin) tmin = r[0]; if (r[0] > tmax) tmax = r[0]; });
+
+    return {
+      meta: {
+        group: (raw.meta && raw.meta.conversation) || '群聊',
+        cid: (raw.meta && raw.meta.conversationId) || '',
+        exportedAt: (raw.meta && raw.meta.exportedAt) || '',
+        total: rows.length,
+        from: isFinite(tmin) ? fmt(tmin) : '',
+        to: isFinite(tmax) ? fmt(tmax) : ''
+      },
+      rosterNote: rosterNames.length ? ('名单 ' + rosterNames.length + ' 人') : '未加载名单',
+      rosterCount: rosterNames.length,
+      kinds: KINDS_DEF,
+      days: days,
+      people: people,
+      silent: silent,
+      msgs: rows
+    };
+  }
+
+  /* ================= 载入 ================= */
+  function normalize(obj) {
+    if (obj && Array.isArray(obj.msgs) && Array.isArray(obj.people)) return obj;   // 已压缩好的
+    if (obj && Array.isArray(obj.messages)) { lastRaw = obj; return pack(obj, lastRoster); }
+    throw new Error('看不懂这个 JSON：既不是导出的原始数据，也不是本站压缩格式');
+  }
+  function setMsg(s) { var e = $('loadMsg'); if (e) e.textContent = s || ''; }
+  function mount(data, srcName) {
+    D = data; P = data.people || []; M = data.msgs || []; KINDS = data.kinds || KINDS_DEF;
+    state = { tab: 'members', q: '', kind: '', from: '', to: '', pid: -1, shown: 0, sort: 'count' };
+    hlRe = null; cache = [];
+    $('q').value = ''; $('kind').value = ''; $('from').value = ''; $('to').value = '';
+    $('loader').hidden = true; $('bar').hidden = false; $('view').hidden = false;
+    document.title = (data.meta.group || '群聊') + ' · 查询';
+    renderChrome(srcName); renderFilters(); syncTabs(); render();
+    window.scrollTo({ top: 0 });
+  }
+  function loadFile(f) {
+    var rd = new FileReader();
+    rd.onload = function () {
+      try {
+        var obj = JSON.parse(rd.result);
+        var isRoster = /roster/i.test(f.name) || (obj && obj.members && !obj.messages);
+        if (isRoster) {
+          lastRoster = obj;
+          setMsg('已载入名单：' + f.name + (lastRaw ? '，正在重新统计…' : '（再拖数据 JSON 即可）'));
+          if (lastRaw) mount(pack(lastRaw, lastRoster), lastRaw.meta && lastRaw.meta.conversation);
+          return;
+        }
+        var data = normalize(obj);
+        setMsg('');
+        mount(data, f.name);
+      } catch (e) { setMsg('载入失败：' + e.message); }
+    };
+    rd.readAsText(f, 'utf-8');
+  }
+  function loadUrl(url, label) {
+    setMsg('正在读取 ' + (label || url) + ' …');
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (obj) {
+      var data = normalize(obj);
+      setMsg('');
+      mount(data, label || url);
+    }).catch(function (e) { setMsg('读取失败：' + e.message); });
+  }
+
+  /* 站内数据集清单（GitHub Pages 上有效；本地 file:// 会被 CORS 挡，自动跳过） */
+  function tryManifest() {
+    return fetch('datasets.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('no manifest');
+      return r.json();
+    }).then(function (j) {
+      var list = (j && j.datasets) || [];
+      if (!list.length) return null;
+      var sel = $('ds');
+      sel.innerHTML = list.map(function (d, i) {
+        return '<option value="' + i + '">' + esc(d.name || d.file) + (d.updated ? '（' + esc(d.updated) + '）' : '') + '</option>';
+      }).join('');
+      $('dsWrap').hidden = false;
+      $('openDs').onclick = function () { var d = list[+sel.value]; if (d) loadUrl(d.file, d.name); };
+      return list[0];
+    }).catch(function () { return null; });
+  }
+
+  /* ================= 顶部 / 筛选器 ================= */
+  function renderChrome(srcName) {
+    $('title').textContent = D.meta.group;
+    var expTs = Date.parse(D.meta.exportedAt) / 1000;
+    $('subtitle').textContent = '会话 ID ' + D.meta.cid + ' · 导出 ' + (isNaN(expTs) ? '—' : fmt(expTs)) +
+      ' · 覆盖 ' + D.meta.from + ' → ' + D.meta.to +
+      (D.rosterNote ? ' · ' + D.rosterNote : '') + (srcName ? ' · 来源 ' + srcName : '');
+    var speak = 0;
+    for (var i = 0; i < P.length; i++) if (P[i].c > 0) speak++;
+    $('chips').innerHTML =
+      '<span class="chip">消息 <b>' + ones(M.length) + '</b></span>' +
+      '<span class="chip">发过言 <b>' + speak + '</b> 人</span>' +
+      '<span class="chip">没说过话 <b>' + (D.silent || []).length + '</b> 人</span>' +
+      (D.rosterCount ? '<span class="chip">名单 <b>' + D.rosterCount + '</b> 人</span>' : '');
+    $('nMembers').textContent = speak;
+    $('nSilent').textContent = (D.silent || []).length;
+    $('nStream').textContent = ones(M.length);
+  }
+  function renderFilters() {
+    var counts = {};
+    for (var i = 0; i < M.length; i++) { var k = KINDS[M[i][2]]; counts[k] = (counts[k] || 0) + 1; }
+    var ks = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    var html = '<option value="">全部类型</option>';
+    ks.forEach(function (k) {
+      html += '<option value="' + esc(k) + '">' + esc(KIND_CN[k] || k) + ' (' + counts[k] + ')</option>';
+    });
+    $('kind').innerHTML = html;
+    var f = '<option value="">从第一天</option>', t = '<option value="">到最后一天</option>';
+    (D.days || []).forEach(function (d) { f += '<option value="' + d + '">' + d + '</option>'; t += '<option value="' + d + '">' + d + '</option>'; });
+    $('from').innerHTML = f; $('to').innerHTML = t;
+  }
+
+  /* ================= 筛选 ================= */
+  function matchQuery(i) {
+    if (!state.q) return true;
+    var m = M[i], p = P[m[1]];
+    var hay = (m[3] || '') + '\n' + (p ? p.n : '') + '\n' + (m[4] || '') + '\n' + (m[5] || '');
+    if (p && p.al) hay += '\n' + p.al.join('\n');
+    return hay.toLowerCase().indexOf(state.q) >= 0;
+  }
+  function pass(i) {
+    var m = M[i];
+    if (state.pid >= 0 && m[1] !== state.pid) return false;
+    if (state.kind && KINDS[m[2]] !== state.kind) return false;
+    var d = day(m[0]);
+    if (state.from && d < state.from) return false;
+    if (state.to && d > state.to) return false;
+    return matchQuery(i);
+  }
+  function filtered() { var out = []; for (var i = 0; i < M.length; i++) if (pass(i)) out.push(i); return out; }
+  function hitsByPerson() {
+    if (!state.q) return null;
+    var map = {}, total = 0;
+    for (var i = 0; i < M.length; i++) { if (!pass(i)) continue; map[M[i][1]] = (map[M[i][1]] || 0) + 1; total++; }
+    return { map: map, total: total };
+  }
+
+  /* ================= 视图：发言人 ================= */
+  function renderMembers() {
+    var hits = hitsByPerson(), list = [];
+    for (var i = 0; i < P.length; i++) {
+      if (!P[i].c) continue;
+      if (hits && !hits.map[i]) continue;
+      list.push(i);
+    }
+    var val = function (i) { return hits ? (hits.map[i] || 0) : P[i].c; };
+    list.sort(function (a, b) {
+      var x = P[a], y = P[b], d = val(b) - val(a);
+      if (hits && d) return d;
+      if (state.sort === 'chars') return y.ch - x.ch;
+      if (state.sort === 'first') return x.f - y.f;
+      if (state.sort === 'last') return y.l - x.l;
+      if (state.sort === 'name') return String(x.n).localeCompare(String(y.n), 'zh');
+      return d || (y.c - x.c);
+    });
+    var max = 1;
+    for (var k = 0; k < list.length; k++) if (val(list[k]) > max) max = val(list[k]);
+
+    var h = '<div class="hint">' +
+      (hits ? '搜「' + esc(state.q) + '」命中 <b>' + ones(hits.total) + '</b> 条 / 涉及 <b>' + list.length + '</b> 人（按命中数排序）'
+            : '点任意一行看这个人说过的全部话') +
+      ' · 排序：<select id="sort" style="padding:2px 6px;border-radius:7px;font-size:12px">' +
+      '<option value="count">按发言条数</option><option value="chars">按总字数</option>' +
+      '<option value="last">按最后发言</option><option value="first">按首次发言</option>' +
+      '<option value="name">按昵称</option></select></div>';
+
+    if (!list.length) {
+      view.innerHTML = h + '<div class="empty">没有匹配的发言人</div>';
+      bindSort(); return;
+    }
+    for (var j = 0; j < list.length; j++) {
+      var pi = list[j], p = P[pi], kinds = [];
+      Object.keys(p.k || {}).sort(function (a, b) { return p.k[b] - p.k[a]; }).forEach(function (kn) {
+        kinds.push('<span class="kindpill">' + esc(KIND_CN[kn] || kn) + ' ' + p.k[kn] + '</span>');
+      });
+      var share = M.length ? (p.c / M.length * 100) : 0;
+      h += '<div class="row" data-pid="' + pi + '">' +
+        '<div class="ava">' + (p.a ? '<img loading="lazy" src="' + esc(p.a) + '" referrerpolicy="no-referrer" alt="">' : esc(String(p.n).slice(0, 1))) + '</div>' +
+        '<div class="grow">' +
+        '<div class="name" title="' + esc(p.n) + '">' + hl(p.n) + (p.ad ? '<span class="badge">管理员</span>' : '') +
+        (p.ir ? '' : '<span class="badge warn" title="不在 roster 名单里">名单外</span>') + '</div>' +
+        '<div class="sub">' + kinds.join('') + '</div>' +
+        '<div class="bar"><i style="width:' + Math.max(2, Math.round(val(pi) / max * 100)) + '%"></i></div>' +
+        '</div>' +
+        '<div class="num">' + ones(p.c) + ' 条 · ' + share.toFixed(1) + '%' +
+        (hits ? '<br><span class="badge ok">命中 ' + ones(hits.map[pi] || 0) + '</span>'
+              : '<br><span class="sub">' + ones(p.ch) + ' 字</span>') + '</div>' +
+        '<div class="num">首次 ' + fmt(p.f) + '<br>最后 ' + fmt(p.l) + '</div>' +
+        '</div>';
+    }
+    view.innerHTML = h;
+    view.querySelectorAll('.row[data-pid]').forEach(function (el) {
+      el.addEventListener('click', function () { openPerson(+el.getAttribute('data-pid')); });
+    });
+    bindSort();
+  }
+  function bindSort() {
+    var s = $('sort'); if (!s) return;
+    s.value = state.sort;
+    s.addEventListener('change', function () { state.sort = s.value; renderMembers(); });
+  }
+
+  /* ================= 视图：没说过话 ================= */
+  function renderSilent() {
+    var arr = (D.silent || []).slice();
+    if (state.q) arr = arr.filter(function (s) { return (s.n + ' ' + (s.note || '')).toLowerCase().indexOf(state.q) >= 0; });
+    if (!arr.length) { view.innerHTML = '<div class="empty">没有匹配项</div>'; return; }
+    var adm = arr.filter(function (s) { return s.ad; });
+    var h = '<div class="hint">这批人在名单里，但导出范围内一条都没有说过。' +
+      (adm.length ? '其中 <b>' + adm.length + '</b> 个是管理员（可能是名单里挂着的号）。' : '') +
+      '<br>' + esc(D.rosterNote || '') + '；如果某人改过昵称，可能被误判成"没说话"。' +
+      (D.rosterCount ? '' : ' 没加载 roster.json 时，这里只列系统消息里出现过、但从没发言的人。') +
+      '</div><div class="silent-grid">';
+    arr.forEach(function (s) {
+      h += '<div class="silent-item"><div class="ava">' + esc(String(s.n).slice(0, 1)) + '</div>' +
+        '<div class="grow"><div class="nm" title="' + esc(s.n) + '">' + hl(s.n) +
+        (s.ad ? '<span class="badge">管理员</span>' : '') + '</div>' +
+        '<div class="sub">' + esc(s.note || '') + '</div></div></div>';
+    });
+    view.innerHTML = h + '</div>';
+  }
+
+  /* ================= 视图：消息流 ================= */
+  function renderStream(reset) {
+    if (reset) { cache = filtered(); state.shown = 0; }
+    var h = '';
+    if (state.pid >= 0) {
+      var p = P[state.pid];
+      h += '<div class="detail-head">' +
+        '<div class="ava" style="width:38px;height:38px">' + (p.a ? '<img src="' + esc(p.a) + '" referrerpolicy="no-referrer" alt="">' : esc(String(p.n).slice(0, 1))) + '</div>' +
+        '<div><h2>' + esc(p.n) + (p.ad ? '<span class="badge">管理员</span>' : '') +
+        (p.ir ? '' : '<span class="badge warn">名单外</span>') + '</h2>' +
+        '<div class="sub">' + ones(p.c) + ' 条 · ' + ones(p.ch) + ' 字 · 首次 ' + fmt(p.f) + ' · 最后 ' + fmt(p.l) + '</div></div>' +
+        '<div class="spacer"></div>' +
+        '<button class="btn" id="copyAll">复制此人全部发言</button>' +
+        '<button class="btn" id="exportOne">导出此人 TXT</button>' +
+        '<button class="btn primary" id="backList">返回列表</button></div>';
+    }
+    h += '<div id="list"></div>';
+    view.innerHTML = h;
+    var listEl = $('list');
+    if (listEl) listEl.addEventListener('click', function (e) {
+      var t = e.target;
+      if (t && t.id === 'moreBtn') paintMore();
+    });
+    if (state.pid >= 0) {
+      $('backList').onclick = function () { state.pid = -1; state.tab = 'members'; syncTabs(); render(); };
+      $('copyAll').onclick = function () { copyText(makePersonText(state.pid)); };
+      $('exportOne').onclick = function () { download(P[state.pid].n + '-发言.txt', makePersonText(state.pid)); };
+    }
+    paintMore();
+  }
+  function msgHTML(i) {
+    var m = M[i], p = P[m[1]], kind = KINDS[m[2]];
+    var cls = (kind === 'text' || kind === 'system') ? '' : 'kmedia';
+    var h = '<div class="msg"><div class="grow">' +
+      '<div class="who">' + fmt(m[0]) + ' · <b>' + esc(p ? p.n : '未知') + '</b>' +
+      (kind === 'text' ? '' : ' · ' + esc(KIND_CN[kind] || kind)) + '</div>' +
+      '<div class="txt ' + cls + '">' + hl(m[3] || '') + '</div>';
+    if (m[4]) h += '<div class="quote">↪ ' + esc(m[4]) + '：' + hl(m[5] || '') + '</div>';
+    return h + '</div></div>';
+  }
+  function paintMore() {
+    var listEl = $('list'); if (!listEl) return;
+    var end = Math.min(cache.length, state.shown + CHUNK), buf = '';
+    for (var i = state.shown; i < end; i++) buf += msgHTML(cache[i]);
+    if (state.shown === 0) listEl.innerHTML = buf || '<div class="empty">没有符合条件的消息</div>';
+    else listEl.insertAdjacentHTML('beforeend', buf);
+    state.shown = end;
+    var old = document.getElementById('moreBtn'); if (old) old.remove();
+    if (end < cache.length) {
+      listEl.insertAdjacentHTML('beforeend',
+        '<button class="more" id="moreBtn">加载更多（还有 ' + ones(cache.length - end) + ' 条）</button>');
+    }
+  }
+
+  /* ================= 导出 ================= */
+  function makePersonText(pid) {
+    var p = P[pid], lines = [];
+    lines.push('【' + p.n + '】共 ' + p.c + ' 条 · ' + p.ch + ' 字 · 首次 ' + fmt(p.f) + ' · 最后 ' + fmt(p.l));
+    lines.push('');
+    var lastDay = '';
+    for (var i = 0; i < M.length; i++) {
+      var m = M[i];
+      if (m[1] !== pid) continue;
+      var d = day(m[0]);
+      if (d !== lastDay) { lines.push('—— ' + d + ' ——'); lastDay = d; }
+      lines.push('[' + fmt(m[0], false) + '] ' + (m[3] || ''));
+      if (m[4]) lines.push('    ↪ 引用 ' + m[4] + '：' + (m[5] || ''));
+    }
+    return lines.join('\n');
+  }
+  function download(name, text) {
+    var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name.replace(/[\\/:*?"<>|]/g, '_');
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function copyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { toast('已复制'); }, function () { fallbackCopy(t); });
+    } else fallbackCopy(t);
+  }
+  function fallbackCopy(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast('已复制'); } catch (e) { toast('复制失败'); }
+    ta.remove();
+  }
+  var toastTimer = null;
+  function toast(msg) {
+    var t = document.getElementById('toastBox');
+    if (!t) {
+      t = document.createElement('div'); t.id = 'toastBox';
+      t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;' +
+        'padding:9px 16px;border-radius:10px;font-size:13px;z-index:99;opacity:0;transition:.18s';
+      document.body.appendChild(t);
+    }
+    t.textContent = msg; t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.style.opacity = '0'; }, 1600);
+  }
+
+  /* ================= 交互 ================= */
+  function openPerson(pid) {
+    state.pid = pid; state.tab = 'stream'; syncTabs(); render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function syncTabs() {
+    [['tabMembers', 'members'], ['tabSilent', 'silent'], ['tabStream', 'stream']].forEach(function (pair) {
+      $(pair[0]).setAttribute('aria-selected', String(state.tab === pair[1]));
+    });
+  }
+  function render() {
+    if (state.tab === 'members') renderMembers();
+    else if (state.tab === 'silent') renderSilent();
+    else renderStream(true);
+  }
+  function refreshQuery() {
+    var q = $('q').value.trim();
+    state.q = q.toLowerCase();
+    if (q) hlRe = new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+    else hlRe = null;
+    if (state.tab === 'stream' || state.pid >= 0) renderStream(true);
+    else render();
+  }
+
+  var tmr = null;
+  $('q').addEventListener('input', function () { clearTimeout(tmr); tmr = setTimeout(refreshQuery, 180); });
+  $('kind').addEventListener('change', function () { state.kind = this.value; if (state.tab === 'stream') renderStream(true); else render(); });
+  $('from').addEventListener('change', function () { state.from = this.value; if (state.tab === 'stream') renderStream(true); else render(); });
+  $('to').addEventListener('change', function () { state.to = this.value; if (state.tab === 'stream') renderStream(true); else render(); });
+  $('reset').addEventListener('click', function () {
+    $('q').value = ''; $('kind').value = ''; $('from').value = ''; $('to').value = '';
+    state.q = ''; state.kind = ''; state.from = ''; state.to = ''; state.pid = -1; hlRe = null;
+    syncTabs(); render();
+  });
+  $('switch').addEventListener('click', function () {
+    $('loader').hidden = false; $('bar').hidden = true; $('view').hidden = true;
+    setMsg('换一份 JSON 试试：拖进来或选文件，页面会自动重算');
+  });
+  $('tabMembers').addEventListener('click', function () { state.pid = -1; state.tab = 'members'; syncTabs(); render(); });
+  $('tabSilent').addEventListener('click', function () { state.pid = -1; state.tab = 'silent'; syncTabs(); render(); });
+  $('tabStream').addEventListener('click', function () { state.tab = 'stream'; syncTabs(); renderStream(true); });
+
+  $('pick').addEventListener('click', function (e) { e.stopPropagation(); $('file').click(); });
+  $('file').addEventListener('change', function () {
+    for (var i = 0; i < this.files.length; i++) loadFile(this.files[i]);
+  });
+  $('dropzone').addEventListener('click', function () { $('file').click(); });
+  ['dragenter', 'dragover'].forEach(function (ev) {
+    $('dropzone').addEventListener(ev, function (e) { e.preventDefault(); this.classList.add('over'); });
+  });
+  ['dragleave', 'drop'].forEach(function (ev) {
+    $('dropzone').addEventListener(ev, function (e) { e.preventDefault(); this.classList.remove('over'); });
+  });
+  $('dropzone').addEventListener('drop', function (e) {
+    var fs = e.dataTransfer && e.dataTransfer.files;
+    if (!fs) return;
+    for (var i = 0; i < fs.length; i++) loadFile(fs[i]);
+  });
+  window.addEventListener('dragover', function (e) { e.preventDefault(); });
+  window.addEventListener('drop', function (e) { e.preventDefault(); });
+
+  /* 测试钩子 */
+  window.__dyPack = pack;
+  window.__dyMount = mount;
+
+  /* 启动：?d= 优先，其次 datasets.json 的第一个 */
+  (function boot() {
+    var q = new URLSearchParams(location.search);
+    var d = q.get('d') || q.get('data');
+    if (d) return loadUrl(d, d);
+    tryManifest().then(function (first) {
+      if (first && first.file) loadUrl(first.file, first.name);
+      else setMsg('把导出的 JSON 拖进来，或点「选择文件」。数据只在本地解析。');
+    });
+  })();
+})();
+</script>
+</body>
+</html>
