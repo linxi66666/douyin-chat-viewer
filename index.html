@@ -324,9 +324,15 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--a
   }
   function loadUrl(url, label) {
     setMsg('正在读取 ' + (label || url) + ' …');
-    return fetch(url).then(function (r) {
-      if (!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
+    function get(u) {
+      return fetch(u, { cache: 'no-cache' }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+    // 第一次失败（多半是缓存里躺着 404）就带随机参数重试一次
+    return get(url).catch(function () {
+      return get(url + (url.indexOf('?') < 0 ? '?' : '&') + 'cb=' + Date.now());
     }).then(function (obj) {
       var data = normalize(obj);
       setMsg('');
@@ -334,22 +340,31 @@ input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--a
     }).catch(function (e) { setMsg('读取失败：' + e.message); });
   }
 
-  /* 站内数据集清单（GitHub Pages 上有效；本地 file:// 会被 CORS 挡，自动跳过） */
+  /* 站内数据集清单：清单文件读不到（404 / 被缓存 / 本地 file://）也照样能用，
+     下面这份内置列表是最后兜底，直接指向仓库里的数据文件。 */
+  var BUILTIN_DATASETS = [{ name: '公猪与陀螺观赏直播间', file: 'data/7715062526441947706.json' }];
+  function paintDatasets(list) {
+    var sel = $('ds');
+    sel.innerHTML = list.map(function (d, i) {
+      return '<option value="' + i + '">' + esc(d.name || d.file) + (d.updated ? '（' + esc(d.updated) + '）' : '') + '</option>';
+    }).join('');
+    $('dsWrap').hidden = false;
+    $('openDs').onclick = function () { var d = list[+sel.value]; if (d) loadUrl(d.file, d.name); };
+    return list[0];
+  }
   function tryManifest() {
-    return fetch('datasets.json', { cache: 'no-cache' }).then(function (r) {
+    // 带随机参数：绕过浏览器/Pages CDN 可能已缓存的旧 404
+    return fetch('datasets.json?cb=' + Date.now(), { cache: 'no-store' }).then(function (r) {
       if (!r.ok) throw new Error('no manifest');
       return r.json();
     }).then(function (j) {
       var list = (j && j.datasets) || [];
-      if (!list.length) return null;
-      var sel = $('ds');
-      sel.innerHTML = list.map(function (d, i) {
-        return '<option value="' + i + '">' + esc(d.name || d.file) + (d.updated ? '（' + esc(d.updated) + '）' : '') + '</option>';
-      }).join('');
-      $('dsWrap').hidden = false;
-      $('openDs').onclick = function () { var d = list[+sel.value]; if (d) loadUrl(d.file, d.name); };
-      return list[0];
-    }).catch(function () { return null; });
+      if (!list.length) throw new Error('empty manifest');
+      return paintDatasets(list);
+    }).catch(function () {
+      if (!BUILTIN_DATASETS.length) return null;
+      return paintDatasets(BUILTIN_DATASETS);
+    });
   }
 
   /* ================= 顶部 / 筛选器 ================= */
