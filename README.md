@@ -39,7 +39,20 @@ data/<会话ID>.json          压缩后的数据（约 1.6 MB / 2.7 万条）
 
 ## 部署到 GitHub Pages
 
-见 `push.ps1`（命令行一键）或 README 末尾的手动步骤。
+### A. 网页上传（浏览器已登录，不用令牌）
+
+1. 打开 https://github.com/new ，仓库名填 `douyin-chat-viewer`，选 Public，Create repository。
+2. 在新仓库页点 **uploading an existing file**，把本目录里的 `index.html`、`datasets.json`、`README.md`、`.nojekyll` 拖进去；再把 `data` 文件夹整体拖进去，Commit changes。
+3. 仓库 **Settings → Pages** → Source 选 *Deploy from a branch* → Branch `main` / `/ (root)` → Save。
+4. 等 1 分钟左右，打开 `https://<你的用户名>.github.io/douyin-chat-viewer/`。
+
+### B. 命令行（需要 Personal Access Token，勾 `repo` 权限）
+
+```powershell
+.\push.ps1 -Token ghp_xxxxxxxxxxxxxxxx
+```
+
+脚本会校验令牌、建仓库、推送、开 Pages，最后打印网址。仓库已存在时会直接推。
 
 ## 注意
 
