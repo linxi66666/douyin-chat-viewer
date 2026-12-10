@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>卍 · 发言记录</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--ink:#1b1f24;--sub:#6a7280;--line:#e4e7ec;--accent:#2f6fed;--accent-soft:#e8efff;--chip:#eef1f6;--shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 70px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.ava{width:56px;height:56px;border-radius:50%;overflow:hidden;background:var(--chip);flex:none;display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--sub)}
+.ava img{width:100%;height:100%;object-fit:cover}
+h1{font-size:21px;margin:0;font-weight:650}
+.meta{color:var(--sub);font-size:12.5px;margin-top:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--sub);box-shadow:var(--shadow)}
+.chip b{color:var(--ink);font-weight:650;font-size:13.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.bar{display:flex;gap:10px;align-items:center;padding:12px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+input[type=search]{flex:1 1 220px;font:inherit;padding:8px 11px;border:1px solid var(--line);border-radius:10px;outline:none}
+input[type=search]:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:7px 11px;font:inherit;font-size:13px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.days{padding:12px 14px;border-top:1px solid var(--line);display:flex;gap:10px;align-items:flex-end}
+.daycol{flex:1;text-align:center;font-size:11px;color:var(--sub)}
+.daycol i{display:block;background:linear-gradient(180deg,#8fb0ff,#2f6fed);border-radius:4px 4px 0 0;margin:0 auto 4px;width:70%}
+.daycol b{color:var(--ink);font-weight:600;font-size:12px}
+.dayhead{padding:10px 14px;background:#fcfcfd;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px;font-weight:600}
+.msg{padding:11px 14px;border-top:1px solid var(--line);display:flex;gap:12px}
+.msg:first-child{border-top:0}
+.t{color:var(--sub);font-size:12px;white-space:nowrap;width:44px;flex:none;font-variant-numeric:tabular-nums;padding-top:2px}
+.txt{white-space:pre-wrap;word-break:break-word;flex:1;min-width:0}
+.media{color:var(--sub);font-style:italic}
+.quote{margin-top:6px;padding:6px 9px;border-left:3px solid var(--line);background:#fafbfc;color:var(--sub);font-size:12.5px;border-radius:0 8px 8px 0}
+.kindpill{display:inline-block;font-size:11px;color:var(--sub);background:var(--chip);border-radius:6px;padding:1px 6px;margin-left:8px;white-space:nowrap}
+.hl{background:#fff08a;border-radius:3px;padding:0 1px}
+.empty{padding:40px;text-align:center;color:var(--sub)}
+.foot{margin-top:16px;text-align:center;color:var(--sub);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="ava" id="ava"></div>
+    <div>
+      <h1 id="name">卍</h1>
+      <div class="meta" id="meta"></div>
+    </div>
+  </div>
+
+  <div class="chips" id="chips"></div>
+
+  <div class="card">
+    <div class="bar">
+      <input type="search" id="q" placeholder="在这些发言里搜关键词…">
+      <button class="btn" id="copy">复制全部</button>
+      <button class="btn primary" id="txt">导出 TXT</button>
+    </div>
+    <div class="days" id="days"></div>
+    <div id="list"></div>
+  </div>
+  <div class="foot">仅包含该用户在群「公猪与陀螺观赏直播间」中的发言 · 共 273 条</div>
+</div>
+
+<script id="payload" type="application/json">{"name":"卍","group":"公猪与陀螺观赏直播间","avatar":"https://p3.douyinpic.com/aweme/100x100/aweme-avatar/tos-cn-avt-0015_bdcd1fd24a8589cb858f58c27fa1f3db.jpeg?biz_tag=aweme_im&from=3782654143&s=im_1&sc=avatar","msgs":[[1796303685,"text","子恺今天咋没播"],[1796313654,"text","不是我截图发出来干啥啊@空调不够冷 ","牙刷汪汪","[图片]"],[1796313695,"text","我在看直播呢"],[1796313715,"text","我不是间谍啊"],[1796313718,"text","我说过话"],[1796313784,"image","[图片]"],[1796313863,"text","子恺牌陀螺我提过建议"],[1796314179,"text","陀螺又开播了"],[1796317194,"text",""],[1796319282,"text","上来就是骂"],[1796319289,"text","想封了直播间"],[1796319305,"text","粘牙的一笔"],[1796326904,"text","Recall Content Hided"],[1796326975,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796327676,"text","丙午年真是清算因果的一年"],[1796332241,"text","Recall Content Hided"],[1796332262,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796333699,"text","剧本吧"],[1796333713,"text","我不想再看了"],[1796333717,"text","这个剧本"],[1796374360,"text","鸣杰号怎么了"],[1796379847,"text","我真感觉我在看一个河南的大剧本，绿地f1不知道是剧本卷进来了，这个剧本陀螺人设扳过来谁都不承认剧本，没扳过来就是陀螺来句一鲸落万物生，又开始我承担所有骂名来成全我兄弟"],[1796379850,"text","很没意思"],[1796379876,"text","搞来搞去我自己看了都降智"],[1796379918,"text","我是说绿地不知道剧本啊"],[1796380042,"text","我真觉得剧本啊"],[1796380056,"text","不然yl为啥那样子我靠"],[1796380072,"text","换我早干陀螺了"],[1796380144,"text","这个剧接下来的走向我都能想到"],[1796380159,"text","就陀螺来个我承担所有骂名成全兄弟"],[1796380170,"text","大家只会越看越恶心"],[1796380294,"text","就是自己直播就开始讲一些事，一开始直播对话就开始骂人把直播间封掉不让别人说出来"],[1796380310,"text","这种事做得挺让人恶心的"],[1796380345,"text","之后来句我承担骂名，成全我郑州的这些兄弟们"],[1796380354,"text","那个恶心点就全炸了"],[1796380359,"text","我们只会越来越恶心"],[1796380696,"text","@淡月 你跟无赖讲这个，你还是不了解陀螺","淡月","他没那个能耐 厚德才能载物 "],[1796381242,"sharevideo","[分享视频] 笑梗不笑人，甜心真男人！（本视频纯属娱乐玩梗，无任何不良引导 #王甜心 #玩梗 #网红 #mvp @苏苏追娱记"],[1796381586,"text","再看下去真没意思不打算看了，只会越来越降智，都给他拉黑了，过个把月看切片了"],[1796396139,"share","[分享] 分享评论 @卍：@中国妇女网 @中国妇女报（真的坏，只敢打老婆！）"],[1796396150,"text","直接一波@"],[1796397962,"share","[分享] 分享评论 @卖给尹卓缸然塞🦏：这是以前的视频了，别听风就是雨，希望各位明辨是非独立思考[呲牙]（真的坏，只敢打老婆！）"],[1796397962,"text","路人都说别打了，这还有个说是摔得"],[1796398399,"text","Recall Content Hided"],[1796398408,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796398420,"text","拼仔出来就好了，跟律帝子恺吃个饭，直接抽陀螺至臻阵容"],[1796398892,"text","这会儿怎么没人直播啊"],[1796398894,"text","我靠"],[1796400071,"text","@Bang 拉群里"],[1796400095,"text","律帝那女的啊"],[1796400920,"text","@Bang 群改个正常名字的群吧，能进来大家反正都知道谁跟谁"],[1796401582,"text","哈哈哈"],[1796401582,"share","[分享] 分享评论 @人间观察师：请问这是王天缘吗（真的坏，只敢打老婆！）"],[1796401848,"text","今天咋没人直播啊"],[1796404035,"text","Recall Content Hided"],[1796404098,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796420112,"text","Recall Content Hided"],[1796420148,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796423365,"text","律帝视频被举报下了吗？"],[1796453902,"text","Recall Content Hided","AK.反骨专家","[分享视频]"],[1796453908,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796456318,"text","Recall Content Hided"],[1796456350,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796458485,"text","哪来个钱买包啊"],[1796458506,"text","也不知道给举报的粉丝发多少工资"],[1796458509,"text","哈哈哈"],[1796458513,"text","24小时制"],[1796459552,"text","Recall Content Hided"],[1796459578,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796459641,"text","Recall Content Hided"],[1796459671,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796460282,"text","是不是要跟陈泽联动"],[1796460285,"text","甲亢"],[1796464099,"text","动嘴就是脏话笑死"],[1796468870,"sharevideo","[分享视频] 几十万的切糕被撞飞了 不知道保险会不会理赔🫣🫣 @葫芦娃"],[1796469267,"sharevideo","[分享视频] 欢乐豆真是抽象大师，在下格外佩服！ @李子恺"],[1796472031,"sharevideo","[分享视频] 是的 小番茄要来啦～#怀孕 @巴旦木公主"],[1796472317,"text","@淡月 笑死我了支持我干什么啊哈哈哈哈哈"],[1796473850,"sharevideo","[分享视频] 🔪🔫不入谈与延良往事（上） #延良 #律帝 #吃瓜 #抖音二创激励计划 @YOKOHAMA"],[1796474787,"text","@淡月 逗他没意思"],[1796475761,"text","@用户1109 怎么是京N","用户1109","[图片]"],[1796480402,"text","他说他185"],[1796488596,"text","剧本吧"],[1796488602,"text","不管怎么闹不会闹崩"],[1796488625,"text","你们看延良说的"],[1796488631,"text","不管怎么闹不会崩"],[1796488646,"text","律帝啥的f1这就不确定因素加入进来了"],[1796493986,"text","Recall Content Hided"],[1796493990,"text","Recall Content Hided"],[1796494020,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796494022,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796503344,"image","[图片]"],[1796503373,"text","哈哈哈哈哈哈"],[1796503399,"text","关键还有个二逼@我"],[1796503818,"text","Recall Content Hided"],[1796503840,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796504087,"text","Recall Content Hided"],[1796504092,"text","Recall Content Hided"],[1796504099,"text","Recall Content Hided"],[1796504115,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796504118,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796504120,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796504247,"text","@LRY- 让他发"],[1796504253,"text","Recall Content Hided"],[1796504261,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796504316,"text","在陀螺群里"],[1796504506,"text","想分享个美国警察阻止别人自杀的视频发那个群里"],[1796504582,"sharevideo","[分享视频] 10月16日，#美国一男子持枪自杀警察劝阻无果后击毙 ，总共射击约10发子弹。 @九派新闻"],[1796504729,"text","太有意思了"],[1796504739,"text","那个群串子"],[1796504770,"image","[图片]"],[1796504775,"text","我废了估计"],[1796505075,"text","@LRY- 我那个视频公主还没看呢"],[1796505081,"text","估计她也看不懂"],[1796505104,"text","Recall Content Hided"],[1796505152,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796507066,"text","我靠"],[1796507073,"text","今年真怪啊"],[1796507080,"text","我这边居然打雷"],[1796507244,"text","我在江苏"],[1796507251,"text","我这边打雷了"],[1796507339,"sharevideo","[分享视频] #民间谚语说天气 #二十四节气农谚 #一夜之间这座城市就冷了 冬季打雷，有啥说法 @@筱冉"],[1796507491,"sharevideo","[分享视频] 啥都不说、好兄弟在心中#宋飞777777 @郑州三哥"],[1796508589,"text","评论都不开了"],[1796545826,"text","Recall Content Hided"],[1796545846,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796545919,"image","[图片]"],[1796545987,"text","Recall Content Hided"],[1796546010,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546085,"text","Recall Content Hided"],[1796546090,"text","Recall Content Hided"],[1796546118,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546120,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546185,"sharevideo","[分享视频] 南通下冰雹大暴雨！太吓人了 #离谱的天气 #江苏天气 #暴雨⛈ #雷暴天气 #冰雹袭击 @顾汪汪"],[1796546195,"text","我们这下冰雹了"],[1796546372,"text","Recall Content Hided"],[1796546376,"text","Recall Content Hided"],[1796546412,"text","Recall Content Hided"],[1796546432,"text","Recall Content Hided"],[1796546457,"text","Recall Content Hided"],[1796546477,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546483,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546488,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546493,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546495,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796546582,"text","还有没有在那个群里的"],[1796546590,"text","骂我了没"],[1796546616,"text","重弄个群"],[1796546890,"voice","[语音 6秒]"],[1796547435,"text","Recall Content Hided"],[1796547463,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796547527,"voice","[语音 20秒]"],[1796548372,"text",""],[1796548396,"text","这个人昨天上延良直播间麦的"],[1796548411,"text","声音很杂"],[1796548416,"text","他没说完"],[1796548430,"text","说陀螺了"],[1796548445,"text","他说他家在陀螺家旁边"],[1796549241,"emoji","[表情]"],[1796550671,"voice","[语音 10秒]"],[1796550804,"text","子恺那陀螺我还以为自己找厂家做的"],[1796550818,"text","就直接添加了个陀螺链接一个赚1.83"],[1796551699,"other","@BALUN官方旗舰店 的主播动态"],[1796551712,"text","明天甲亢这个号直播啊"],[1796553036,"text","又是无聊的一天"],[1796554348,"sharevideo","[分享] （无标题） @专修各国精密仪器仪表"],[1796555088,"text","真全被封了"],[1796555176,"text","全被封了"],[1796555213,"emoji","[表情]"],[1796556022,"text","停播没机会看🤡了"],[1796556602,"text","这个群干脆也解散吧"],[1796556614,"text","都渗透烂了"],[1796556665,"text","碟中谍"],[1796556679,"text","已经有哥们退群了"],[1796556714,"text","Recall Content Hided"],[1796556763,"text","Recall Content Hided"],[1796556778,"text","Recall Content Hided"],[1796556796,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796556798,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796556801,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796556830,"text","Recall Content Hided"],[1796556850,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796556946,"text","直接解散重新弄个"],[1796556965,"text","万一踢错人寒了弟兄们的心"],[1796557118,"other","替天行道"],[1796557133,"text","我直接弄个群"],[1796557213,"text","我没必要内鬼"],[1796557301,"text","我解散了"],[1796557306,"text","没人进"],[1796557324,"text","我反正没事做一个一个进我都观察仔细了"],[1796557427,"text","@群聊小助手 我的发言怎么样？是卧底吗？"],[1796557473,"text","@群聊小助手 能给你卸载了吗"],[1796557494,"text","Recall Content Hided"],[1796557511,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557585,"text","Recall Content Hided"],[1796557599,"text","Recall Content Hided"],[1796557687,"text","Recall Content Hided"],[1796557704,"text","Recall Content Hided"],[1796557737,"text","Recall Content Hided"],[1796557750,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557753,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557755,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557759,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557762,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796557862,"text","Recall Content Hided"],[1796557893,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796558162,"text","Recall Content Hided"],[1796558194,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796558252,"text","Recall Content Hided"],[1796558314,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796558360,"text","@群聊小助手 叶总人品怎么样！大胆说！别怕！"],[1796558381,"text","@群聊小助手 直接说！快点！"],[1796558399,"text","@群聊小助手 说！"],[1796558453,"text","@群聊小助手 直接说！"],[1796558910,"text","Recall Content Hided"],[1796558919,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559094,"text","Recall Content Hided"],[1796559097,"text","Recall Content Hided"],[1796559144,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559146,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559190,"text",""],[1796559200,"text","管理放一下人"],[1796559202,"text","吉塔图"],[1796559340,"text","@Bang 放一下他"],[1796559347,"text","他是吉拉图快快"],[1796559359,"text",""],[1796559518,"text","@群聊小助手 抖音群二维码拉人在哪里"],[1796559808,"text","Recall Content Hided"],[1796559839,"text","Recall Content Hided"],[1796559844,"text","Recall Content Hided"],[1796559858,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559863,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559865,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796559943,"text","Recall Content Hided"],[1796559968,"text","Recall Content Hided"],[1796560048,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796560050,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796560323,"text","Recall Content Hided"],[1796560344,"text","Recall Content Hided"],[1796560367,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796560369,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796561326,"text","Recall Content Hided"],[1796561339,"text","Recall Content Hided"],[1796561348,"text","Recall Content Hided"],[1796561449,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796561451,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796561453,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796562117,"text",""],[1796562122,"text","卧底"],[1796562162,"image","[图片]"],[1796562378,"image","[图片]"],[1796562399,"text","维护你的螺？"],[1796562447,"emoji","[表情]"],[1796562514,"text","我反正就逮住这么一只"],[1796562525,"text","要么给我踢了吧"],[1796562536,"text","跟陀螺一样上来就骂人"],[1796562549,"text","@岚 像不像陀螺","",""],[1796562833,"text","陀螺一样上来就骂人"],[1796562857,"text","你不是打游戏去了吗"],[1796562862,"text","Recall Content Hided"],[1796562872,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796562930,"text","有什么好聊的"],[1796562949,"text","Recall Content Hided"],[1796562986,"text","Recall Content Hided"],[1796562994,"text","Recall Content Hided"],[1796563017,"other","[无内容 · 无法解析（可能已撤回或为该客户端专有卡片）]"],[1796564120,"text","退吧88"],[1796564126,"text","你不是打游戏去了吗"],[1796564169,"text","Recall Content Hided"],[1796564244,"text","Recall Content Hided","岚","@卍 诶，我就不退"],[1796564247,"text","哈哈哈哈哈哈哈"],[1796564624,"text","@岚 别@我"],[1796564634,"text","可以把我也踢了"]]}</script>
+<script>
+(function () {
+  'use strict';
+  var D = JSON.parse(document.getElementById('payload').textContent);
+  var M = D.msgs, NAME = D.name, GROUP = D.group;
+  var $ = function (id) { return document.getElementById(id); };
+  var list = $('list'), hlRe = null;
+
+  function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function fmt(ts, withDate) {
+    var d = new Date(ts * 1000 + 8 * 3600 * 1000);
+    var hm = pad2(d.getUTCHours()) + ':' + pad2(d.getUTCMinutes());
+    if (withDate === false) return hm;
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate()) + ' ' + hm;
+  }
+  function day(ts) {
+    var d = new Date(ts * 1000 + 8 * 3600 * 1000);
+    return d.getUTCFullYear() + '-' + pad2(d.getUTCMonth() + 1) + '-' + pad2(d.getUTCDate());
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function ones(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function hl(s) {
+    var t = esc(s);
+    return hlRe ? t.replace(hlRe, function (m) { return '<mark class="hl">' + m + '</mark>'; }) : t;
+  }
+  var KIND_CN = { text: '文字', voice: '语音', image: '图片', emoji: '表情', video: '视频',
+    sharevideo: '分享视频', share: '分享', system: '系统', other: '其他' };
+
+  function renderHead() {
+    $('name').textContent = NAME;
+    $('ava').innerHTML = D.avatar ? '<img src="' + esc(D.avatar) + '" referrerpolicy="no-referrer" alt="">' : esc(NAME.slice(0, 1));
+    var chars = M.reduce(function (a, m) { return a + (m[2] || '').length; }, 0);
+    var t0 = M.length ? M[0][0] : 0, t1 = M.length ? M[M.length - 1][0] : 0;
+    $('meta').textContent = '群「' + GROUP + '」· 首次 ' + fmt(t0) + ' · 最后 ' + fmt(t1);
+    $('chips').innerHTML =
+      '<span class="chip">发言 <b>' + ones(M.length) + '</b> 条</span>' +
+      '<span class="chip">字数 <b>' + ones(chars) + '</b></span>' +
+      '<span class="chip">平均每条 <b>' + (M.length ? (chars / M.length).toFixed(1) : 0) + '</b> 字</span>' +
+      '<span class="chip">覆盖 <b>' + Object.keys(byDay()).length + '</b> 天</span>';
+  }
+
+  function byDay() {
+    var d = {};
+    M.forEach(function (m) { var k = day(m[0]); d[k] = (d[k] || 0) + 1; });
+    return d;
+  }
+  function renderDays() {
+    var d = byDay(), keys = Object.keys(d).sort().reverse();
+    var max = 1;
+    keys.forEach(function (k) { if (d[k] > max) max = d[k]; });
+    $('days').innerHTML = keys.map(function (k) {
+      var h = Math.max(10, Math.round(d[k] / max * 90));
+      return '<div class="daycol"><b>' + d[k] + '</b><i style="height:' + h + 'px"></i>' +
+        '<span>' + k.slice(5) + '</span></div>';
+    }).join('');
+  }
+
+  function filtered() {
+    if (!hlRe) return M.slice();
+    return M.filter(function (m) {
+      var hay = (m[2] || '') + ' ' + (m[3] || '') + ' ' + (m[4] || '');
+      return hay.toLowerCase().indexOf(hlQuery) >= 0;
+    });
+  }
+  var hlQuery = '';
+
+  function renderList() {
+    var arr = filtered();
+    if (!arr.length) { list.innerHTML = '<div class="empty">没有匹配的发言</div>'; return; }
+    var h = '', lastDay = '';
+    arr.forEach(function (m) {
+      var d = day(m[0]);
+      if (d !== lastDay) { h += '<div class="dayhead">' + d + '</div>'; lastDay = d; }
+      var kind = m[1] || 'text';
+      h += '<div class="msg"><div class="t">' + fmt(m[0], false) + '</div><div class="txt ' +
+        (kind === 'text' ? '' : 'media') + '">' + hl(m[2] || '') +
+        (kind === 'text' ? '' : '<span class="kindpill">' + esc(KIND_CN[kind] || kind) + '</span>') +
+        (m[3] ? '<div class="quote">↪ ' + esc(m[3]) + '：' + hl(m[4] || '') + '</div>' : '') +
+        '</div></div>';
+    });
+    list.innerHTML = h;
+  }
+
+  function plainText() {
+    var out = ['【' + NAME + '】群「' + GROUP + '」发言记录 · 共 ' + M.length + ' 条', ''];
+    var lastDay = '';
+    M.forEach(function (m) {
+      var d = day(m[0]);
+      if (d !== lastDay) { out.push('—— ' + d + ' ——'); lastDay = d; }
+      out.push('[' + fmt(m[0], false) + '] ' + (m[2] || ''));
+      if (m[3]) out.push('    ↪ 引用 ' + m[3] + '：' + (m[4] || ''));
+    });
+    return out.join('\n');
+  }
+  function download() {
+    var blob = new Blob(['\ufeff' + plainText()], { type: 'text/plain;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = NAME + '-发言记录.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 3000);
+  }
+  function copy() {
+    var t = plainText();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(toast, function () { fallback(t); });
+    } else fallback(t);
+  }
+  function fallback(t) {
+    var ta = document.createElement('textarea');
+    ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); toast(); } catch (e) {}
+    ta.remove();
+  }
+  var tt = null;
+  function toast() {
+    var el = document.getElementById('toast');
+    if (!el) {
+      el = document.createElement('div'); el.id = 'toast';
+      el.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#111;color:#fff;' +
+        'padding:9px 16px;border-radius:10px;font-size:13px;z-index:9;opacity:0;transition:.18s';
+      document.body.appendChild(el);
+    }
+    el.textContent = '已复制';
+    el.style.opacity = '1';
+    clearTimeout(tt);
+    tt = setTimeout(function () { el.style.opacity = '0'; }, 1500);
+  }
+
+  var timer = null;
+  $('q').addEventListener('input', function () {
+    var q = this.value.trim();
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      hlQuery = q.toLowerCase();
+      hlRe = q ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi') : null;
+      renderList();
+    }, 150);
+  });
+  $('txt').addEventListener('click', download);
+  $('copy').addEventListener('click', copy);
+
+  renderHead(); renderDays(); renderList();
+})();
+</script>
+</body>
+</html>
